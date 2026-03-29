@@ -1,0 +1,82 @@
+﻿@model StockExitListViewModel
+@{
+    ViewData["Title"] = "Stok Çıkışları";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 fw-bold">Stok Çıkışları</h4>
+    <a asp-action="Create" class="btn btn-danger">
+        <i class="bi bi-plus-lg me-1"></i>Yeni Çıkış
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card stat-card bg-danger text-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-receipt fs-2"></i>
+                <div>
+                    <div class="fs-4 fw-bold">@Model.TotalExits</div>
+                    <div class="small">Toplam İşlem</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card bg-warning text-dark p-3">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-box-arrow-up fs-2"></i>
+                <div>
+                    <div class="fs-4 fw-bold">@Model.TotalQuantity</div>
+                    <div class="small">Toplam Çıkan Miktar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        @if (!Model.Exits.Any())
+        {
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-inbox fs-1"></i>
+                <p class="mt-2">Henüz stok çıkışı yapılmamış.</p>
+            </div>
+        }
+        else
+        {
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ürün</th>
+                        <th>Marka</th>
+                        <th class="text-center">Miktar</th>
+                        <th>Çıkış Tipi</th>
+                        <th>Açıklama</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model.Exits)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@e.ProductName</td>
+                            <td>@e.ProductBrand</td>
+                            <td class="text-center">
+                                <span class="badge bg-danger fs-6">-@e.Quantity</span>
+                            </td>
+                            <td>
+                                <span class="badge @(e.ExitType == ExitType.Satış ? "bg-primary" : e.ExitType == ExitType.Fire ? "bg-warning text-dark" : "bg-secondary")">
+                                    @e.ExitTypeDisplay
+                                </span>
+                            </td>
+                            <td class="text-muted small">@e.Description</td>
+                            <td class="text-muted small">@e.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
